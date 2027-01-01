@@ -1,0 +1,23 @@
+{
+  "name": "PharmaGoat — GPAT Preparation",
+  "short_name": "PharmaGoat",
+  "description": "Practice pharmacy MCQs, review mistakes and track your GPAT preparation.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060910",
+  "theme_color": "#060910",
+  "categories": [
+    "education",
+    "medical"
+  ],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://noxieio.github.io/pharmagoat01/sitemap.xml
