@@ -22,7 +22,15 @@
 .explain{margin-top:16px;padding:16px;border:1px solid #2b5548;background:#0a211b;border-radius:11px}.table{width:100%;border-collapse:collapse}.table td,.table th{padding:11px;border-bottom:1px solid var(--line);text-align:left}.mistake{padding:15px;border:1px solid var(--line);border-left:3px solid var(--red);background:var(--panel);border-radius:10px;margin:8px 0}
 @media(max-width:950px){.app{grid-template-columns:1fr}aside{position:static;width:100%;height:auto;display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line)}.logo{display:none}.nav{min-width:max-content}.main{grid-column:1}.stats,.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.stats,.grid,.sets{grid-template-columns:1fr}h1{font-size:32px}.main{padding:15px}}
-</style></head>
+</style>
+<meta name="theme-color" content="#060910">
+<meta name="description" content="PharmaGoat GPAT preparation: pharmacy MCQs, practice sets, mistake bank and performance analytics.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
 <body><div class="app">
 <aside><div class="logo">⚡ <b>GPAT</b> WAR ROOM</div>
 <button class="nav active" data-page="dashboard">⌂ Dashboard</button>
@@ -31,7 +39,7 @@
 <button class="nav" data-page="analytics">◈ Analytics</button>
 <button class="nav" data-page="profile">◉ Profile</button>
 </aside>
-<div class="main"><div class="topbar"><div><b id="pageTitle">Dashboard</b><div class="muted">Your GPAT preparation command center</div></div><div><span class="pill">⚡ XP <b id="xp">0</b></span> <span class="pill">🔥 <b id="streak">0</b></span></div></div>
+<div class="main"><div class="topbar"><div><b id="pageTitle">Dashboard</b><div class="muted">Your GPAT preparation command center</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="installAppBtn" hidden type="button">⬇ Install app</button><span class="pill">⚡ XP <b id="xp">0</b></span> <span class="pill">🔥 <b id="streak">0</b></span></div></div>
 
 <section id="dashboard" class="screen active">
 <div class="hero"><div class="eyebrow">GPAT WAR ROOM • 4,400 MCQs</div><h1>Train like the exam<br>owes you marks.</h1><p class="muted">22 subjects. 200 questions each. Eight 25-question sets. Questions and answers sourced from your 4,400-question PDF.</p><button class="btn primary" onclick="page('subjects')">START PRACTICING →</button></div>
@@ -75,4 +83,25 @@ function renderAnalytics(){$("anAttempt").textContent=S.attempts;$("anCorrect").
 function renderProfile(){$("pXP").textContent=S.xp;$("pStreak").textContent=S.streak;$("pLevel").textContent=Math.floor(S.xp/100)+1}
 function resetAll(){if(confirm("Reset all local progress?")){localStorage.clear();location.reload()}}
 renderDash();updateHeader();
-</script></body></html>
+</script>
+<script>
+// PharmaGoat installable PWA support. No ad code is enabled until the owner supplies approved publisher IDs.
+(function(){
+  let deferredPrompt=null;
+  const installBtn=document.getElementById('installAppBtn');
+  const standalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+  if(installBtn && !standalone){
+    window.addEventListener('beforeinstallprompt',function(event){event.preventDefault();deferredPrompt=event;installBtn.hidden=false;});
+    installBtn.addEventListener('click',async function(){
+      if(!deferredPrompt){alert('To install PharmaGoat, open this site in Chrome and use the browser menu → Install app or Add to Home screen.');return;}
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt=null;
+      installBtn.hidden=true;
+    });
+    window.addEventListener('appinstalled',function(){installBtn.hidden=true;});
+  }
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(err){console.warn('PWA offline support unavailable:',err);});});}
+})();
+</script>
+</body></html>
